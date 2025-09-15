@@ -7,8 +7,12 @@ function App() {
   return (
     <React.Fragment>
       <div className="container">
+        <div className="form-wrap">
         <Form />
+        </div>
+        <div className="table-wrap">
         <Table />
+        </div>
       </div>
     </React.Fragment>
   )

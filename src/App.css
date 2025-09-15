@@ -5,3 +5,21 @@
     align-items: center;
     height: 100vh;
 }
+
+.form-wrap, .table-wrap {
+  box-sizing: border-box;
+  width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid lightgray;
+  margin: 5px;
+}
+
+.my-form {
+    display: flex;
+    flex-direction: row;
+}
+.my-form__element {
+    display: flex;
+    gap: 20px;
+}
