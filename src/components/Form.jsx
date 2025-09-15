@@ -1,9 +1,10 @@
 import { useState } from "react";
-function Form() {
+function Form({onSubmitFunc}) {
     const [date, setDate] = useState("");
     const [distance,setDistance] = useState("");
+    console.log(date,distance)
     return (
-        <form className="my-form">
+        <form className="my-form" onSubmit={onSubmitFunc}>
             <div className="my-form__element">
                 <label>
                     Дата (ДД.ММ.ГГ)
