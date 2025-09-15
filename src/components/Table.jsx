@@ -1,6 +1,11 @@
-function Table({stepsList, deleteFunc}) {
+import moment from "moment";
+function Table({stepsList, deleteFunc, editFunc}) {
+    const sortedList = [...stepsList].sort((a, b) => {
+        return moment(a.date, "YYYY-MM-DD").isBefore(moment(b.date, "YYYY-MM-DD"))
+      ? 1
+      : -1;
+  });
     return (
-        <div>
             <table>
                 <thead>
                     <tr>
@@ -10,7 +15,7 @@ function Table({stepsList, deleteFunc}) {
                     </tr>
                 </thead>
                 <tbody>
-                    {stepsList.map(row => (
+                    {sortedList.map(row => (
                         <tr key={row.id}>
                             <td>{row.date}</td>
                             <td>{row.distance}</td>
@@ -22,7 +27,6 @@ function Table({stepsList, deleteFunc}) {
                     ))}
                 </tbody>
             </table>
-        </div>
     )
 }
 export default Table;
