@@ -13,6 +13,7 @@ function App() {
   const deleteFunc = (id) => {
     console.log(`delete ${id}`)
     const newArray = stepsList.filter(item => item.id !== id);
+    // eslint-disable-next-line no-unused-vars
     setStepsList(prevData => [...newArray]);
   }
 
@@ -31,6 +32,7 @@ function App() {
       sumDistance = Number(sumDistance) + Number(distance);
       const arrayOther = stepsList.filter((element) =>element.date !== `${date}`);
       const newRow = { id: newId + 1, 'date': `${date}`, 'distance': `${sumDistance}` };
+      // eslint-disable-next-line no-unused-vars
       setStepsList(prevData => [...arrayOther, newRow])
       console.log(sumDistance);
       return
